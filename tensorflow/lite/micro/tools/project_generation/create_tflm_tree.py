@@ -56,7 +56,7 @@ def _get_file_list(key, makefile_options, tensorflow_root):
 
   if process.returncode != 0:
     raise RuntimeError("%s failed with \n\n %s" %
-                       (" ".join(params_list), stderr.decode()))
+                       (" ".join(params_list), stderr.decode(errors="replace")))
 
   return [bytepath.decode() for bytepath in stdout.split()]
 
@@ -277,7 +277,7 @@ def main():
   _, stderr = process.communicate()
   if process.returncode != 0:
     raise RuntimeError("%s failed with \n\n %s" %
-                       (" ".join(params_list), stderr.decode()))
+                       (" ".join(params_list), stderr.decode(errors="replace")))
 
   src_files, dest_files = _get_src_and_dest_files(args.output_dir,
                                                   makefile_options,
